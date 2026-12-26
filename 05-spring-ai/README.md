@@ -183,3 +183,17 @@ Run the application and tests:
 
 - Educational final project focused on AI plus architectural discipline.
 - External provider integration tests may require active credentials.
+
+## Melhorias Adicionadas
+
+- Criação do arquivo `src/test/java/dio/budgeting/application/ListTransactionsByCategoryUseCaseTest.java` utilizando `InMemoryTransactionRepository`, cobrindo os cenários:
+  - `listsOnlyTransactionsFromSelectedCategory`: valida que apenas as transações da categoria selecionada (`GROCERIES`) são retornadas com descrição e valor corretos.
+  - `returnsEmptyListWhenCategoryHasNoTransactions`: valida o retorno de lista vazia quando não há transações na categoria consultada (`PHARMA`).
+- Para rodar apenas os testes unitários da camada `application` (sem Docker e sem chave da OpenAI):
+
+```powershell
+.\gradlew.bat test --tests "dio.budgeting.application.*"
+```
+
+> **Nota (Windows):** Se o caminho do usuário contiver acentos, convém mover/clonar o projeto para um diretório neutro e definir a variável `GRADLE_USER_HOME` (ex.: `C:\gradle-cache`).
+
